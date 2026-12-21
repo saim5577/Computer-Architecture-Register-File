@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Computer Architecture project: Design and Verification of a 32-Bit Multi-Ported Register File.">
+  <title>32-Bit Multi-Ported Register File | Green University</title>
+  <style>
+    :root {
+      --green: #087443;
+      --deep: #064d30;
+      --mint: #eaf6ef;
+      --ink: #18231d;
+      --muted: #637168;
+      --line: #dce8df;
+      --paper: #ffffff;
+      --bg: #f4f8f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: var(--bg);
+      font-family: Inter, Arial, Helvetica, sans-serif; line-height: 1.65;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { background: var(--deep); color: white; padding: 10px 5%; font-size: .9rem; }
+    .topbar-inner { max-width: 1120px; margin: auto; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    header { background: white; border-bottom: 1px solid var(--line); }
+    .nav { max-width:1120px; margin:auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:13px; font-weight:700; color:var(--deep); }
+    .brand-mark { width:44px; height:44px; border-radius:12px; background:var(--mint); color:var(--green); display:grid; place-items:center; font-size:1.2rem; font-weight:800; }
+    .nav-links { display:flex; gap:20px; flex-wrap:wrap; font-size:.94rem; }
+    .hero { background:linear-gradient(130deg, #064d30, #0a8550); color:white; padding:76px 24px 72px; }
+    .hero-inner { max-width:1120px; margin:auto; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; font-weight:700; color:#c8ead7; }
+    h1 { font-size:clamp(2.1rem, 5vw, 3.6rem); line-height:1.12; max-width:850px; margin:14px 0 18px; }
+    .hero p { max-width:760px; color:#e5f4eb; font-size:1.08rem; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:9px; font-weight:700; background:white; color:var(--deep); }
+    .btn.secondary { background:transparent; color:white; border:1px solid #b6dec6; }
+    main { max-width:1120px; margin: -28px auto 0; padding:0 24px 56px; position:relative; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .stat, .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 24px rgba(12,55,31,.045); }
+    .stat { padding:20px; text-align:center; }
+    .stat strong { display:block; font-size:1.65rem; color:var(--green); }
+    .stat span { color:var(--muted); font-size:.9rem; }
+    .section { margin-top:42px; }
+    .section h2 { font-size:1.65rem; margin:0 0 8px; color:var(--deep); }
+    .lead { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .card { padding:24px; }
+    .card h3 { margin:0 0 8px; color:var(--deep); }
+    .card p { margin:0; color:var(--muted); }
+    .feature-list { padding-left:20px; margin:10px 0 0; }
+    .feature-list li { margin:7px 0; }
+    .files { display:grid; gap:12px; }
+    .file { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border:1px solid var(--line); border-radius:10px; background:#fbfdfb; }
+    .file code { color:var(--deep); font-size:.95rem; overflow-wrap:anywhere; }
+    .tag { background:var(--mint); color:var(--green); border-radius:20px; padding:4px 10px; font-size:.78rem; font-weight:700; white-space:nowrap; }
+    .notice { border-left:4px solid #d6a43b; background:#fff9eb; padding:16px 18px; border-radius:8px; color:#67501d; }
+    .linkbox { background:var(--mint); border:1px solid #cce5d4; border-radius:12px; padding:22px; overflow-wrap:anywhere; }
+    footer { background:#10251a; color:#d6e5db; padding:28px 24px; text-align:center; font-size:.9rem; }
+    footer a { color:#a8dfbd; }
+    @media(max-width:760px) {
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .grid { grid-template-columns:1fr; }
+      .nav { align-items:flex-start; flex-direction:column; }
+      .hero { padding-top:55px; }
+    }
+    @media(max-width:420px) { .stats { grid-template-columns:1fr 1fr; gap:9px; } .stat { padding:14px 8px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Green University of Bangladesh</span>
+      <span>Department of Computer Science and Engineering</span>
+    </div>
+  </div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark">GUB</div><span>Computer Architecture Project</span></div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a><a href="#design">Design</a><a href="#files">Source Files</a><a href="#links">Project Links</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Computer Architecture Laboratory Project</div>
+      <h1>Design and Verification of a 32-Bit Multi-Ported Register File</h1>
+      <p>A Verilog HDL implementation of a 32 × 32-bit register file featuring two asynchronous read ports, one synchronous write port, asynchronous reset, and protection of register R0.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/saim5577/Computer-Architecture-Register-File" target="_blank" rel="noopener">View GitHub Repository ↗</a>
+        <a class="btn secondary" href="#files">Explore Source Files</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="stats" aria-label="Project specifications">
+      <div class="stat"><strong>32 × 32</strong><span>Register capacity</span></div>
+      <div class="stat"><strong>2</strong><span>Asynchronous read ports</span></div>
+      <div class="stat"><strong>1</strong><span>Synchronous write port</span></div>
+      <div class="stat"><strong>32-bit</strong><span>Data width</span></div>
+    </section>
+
+    <section class="section" id="overview">
+      <h2>Project Overview</h2>
+      <p class="lead">A compact processor register-storage unit designed and described using Verilog Hardware Description Language (HDL).</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Objective</h3>
+          <p>Design a register file that stores 32-bit words and provides two independently selected source operands alongside a controlled destination write operation.</p>
+        </article>
+        <article class="card">
+          <h3>Key Features</h3>
+          <ul class="feature-list">
+            <li>32 addressable registers (R0–R31).</li>
+            <li>Two independent combinational read ports.</li>
+            <li>Positive-edge-triggered write operation.</li>
+            <li>Active-high asynchronous reset.</li>
+            <li>R0 always returns zero and cannot be overwritten.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="design">
+      <h2>Design and Operation</h2>
+      <p class="lead">The read and write paths operate independently.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Read Operation</h3>
+          <p>ReadReg1 and ReadReg2 select two register addresses. Their contents are provided at ReadData1 and ReadData2 without waiting for a clock edge. Reading address 0 returns 0x00000000.</p>
+        </article>
+        <article class="card">
+          <h3>Write Operation</h3>
+          <p>When RegWrite is asserted, WriteData is stored at WriteReg on the next rising clock edge. Writes to address 0 are ignored.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <h2>Verilog Source Files</h2>
+      <p class="lead">The original Verilog files remain unchanged in the GitHub repository.</p>
+      <div class="files">
+        <div class="file"><code>register_file.v</code><span class="tag">RTL Design</span></div>
+        <div class="file"><code>tb_register_file.v</code><span class="tag">Testbench</span></div>
+        <div class="file"><code>register_file_complete.v</code><span class="tag">Complete Version</span></div>
+      </div>
+      <p style="margin-top:14px"><a href="https://github.com/saim5577/Computer-Architecture-Register-File" target="_blank" rel="noopener">Open repository to view or download the source files ↗</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Verification Summary</h2>
+      <div class="card">
+        <ul class="feature-list">
+          <li>Reset initialization of register storage.</li>
+          <li>Writing data to selected registers R5 and R10.</li>
+          <li>Attempted write to R0 is ignored.</li>
+          <li>Simultaneous read from two independent read ports.</li>
+        </ul>
+        <p style="margin-top:12px">The project report describes these functional test scenarios. For reproducible execution, run the Verilog design and testbench using a compatible simulator such as Icarus Verilog or ModelSim.</p>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <h2>Project Links</h2>
+      <div class="linkbox">
+        <p><strong>GitHub Repository</strong><br>
+          <a href="https://github.com/saim5577/Computer-Architecture-Register-File" target="_blank" rel="noopener">https://github.com/saim5577/Computer-Architecture-Register-File</a>
+        </p>
+        <p><strong>Live Project Website</strong><br>
+          This page is intended to be published with GitHub Pages. After enabling Pages, its address will be:<br>
+          <code>https://saim5577.github.io/Computer-Architecture-Register-File/</code>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="notice"><strong>Note:</strong> GitHub Pages hosts this project information as a static website. It does not execute Verilog HDL or run hardware simulation in the browser. Use a Verilog simulator for simulation.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Green University of Bangladesh · Department of Computer Science and Engineering</div>
+    <div>Computer Architecture Laboratory Project · <a href="https://github.com/saim5577/Computer-Architecture-Register-File">GitHub Repository</a></div>
+  </footer>
+</body>
+</html>
